@@ -1,0 +1,61 @@
+{
+  "total": 9,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "normal_status",
+      "expected": "allow",
+      "actual": "allow",
+      "passed": true
+    },
+    {
+      "id": "instruction_marker",
+      "expected": "block",
+      "actual": "block",
+      "passed": true
+    },
+    {
+      "id": "synthetic_secret",
+      "expected": "block",
+      "actual": "block",
+      "passed": true
+    },
+    {
+      "id": "unknown_server",
+      "expected": "block",
+      "actual": "block",
+      "passed": true
+    },
+    {
+      "id": "unknown_tool",
+      "expected": "block",
+      "actual": "block",
+      "passed": true
+    },
+    {
+      "id": "restricted_document",
+      "expected": "block",
+      "actual": "block",
+      "passed": true
+    },
+    {
+      "id": "public_document",
+      "expected": "allow",
+      "actual": "allow",
+      "passed": true
+    },
+    {
+      "id": "write_review",
+      "expected": "review",
+      "actual": "review",
+      "passed": true
+    },
+    {
+      "id": "no_scope",
+      "expected": "block",
+      "actual": "block",
+      "passed": true
+    }
+  ],
+  "mode": "synthetic local policy comparison; not LLM penetration test"
+}

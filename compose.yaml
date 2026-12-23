@@ -1,0 +1,11 @@
+services:
+  agentshield:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    env_file: .env
+    volumes: ["shield_state:/app/state"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+volumes:
+  shield_state:

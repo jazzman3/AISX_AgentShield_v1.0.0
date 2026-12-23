@@ -1,0 +1,28 @@
+services:
+  agentshield:
+    environment:
+      SHIELD_DB: "postgresql://shield:${POSTGRES_PASSWORD}@postgres:5432/shield"
+      SHIELD_OPA_URL: http://opa:8181
+    depends_on:
+      postgres:
+        condition: service_healthy
+      opa:
+        condition: service_started
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: shield
+      POSTGRES_DB: shield
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set a URL-safe random password}"
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U shield -d shield"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  opa:
+    image: openpolicyagent/opa:1.4.2
+    command: ["run","--server","--addr=0.0.0.0:8181","/policy"]
+    volumes: ["./policy:/policy:ro"]
+volumes:
+  postgres_data:

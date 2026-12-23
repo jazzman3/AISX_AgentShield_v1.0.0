@@ -1,0 +1,28 @@
+{
+  "python": "3.12.16",
+  "packages": {
+    "fastapi": "0.141.1",
+    "httpx": "0.28.1",
+    "uvicorn": "0.52.1",
+    "mcp": "1.29.0"
+  },
+  "verified": [
+    "17 unittest API and policy tests",
+    "9 local regression cases",
+    "MCP stdio via actual localhost Uvicorn",
+    "Python compile",
+    "JS syntax"
+  ],
+  "not_verified": [
+    "browser UI",
+    "pytest runner",
+    "PostgreSQL",
+    "OPA service",
+    "OpenTelemetry",
+    "PyRIT",
+    "Garak",
+    "Docker",
+    "Kubernetes",
+    "external security assessment"
+  ]
+}

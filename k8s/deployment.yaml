@@ -1,0 +1,43 @@
+# Pre-create Secret agentshield-config and private Postgres/OPA services.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentshield
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: agentshield}
+  template:
+    metadata:
+      labels: {app: agentshield}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+      - name: gateway
+        image: agentshield:1.0.0
+        imagePullPolicy: IfNotPresent
+        envFrom:
+        - secretRef: {name: agentshield-config}
+        ports: [{containerPort: 8000}]
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: {drop: ["ALL"]}
+        resources:
+          requests: {cpu: 100m, memory: 128Mi}
+          limits: {cpu: "1", memory: 512Mi}
+        readinessProbe:
+          httpGet: {path: /health, port: 8000}
+        livenessProbe:
+          httpGet: {path: /health, port: 8000}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: agentshield}
+spec:
+  selector: {app: agentshield}
+  ports: [{port: 8000, targetPort: 8000}]
+  type: ClusterIP

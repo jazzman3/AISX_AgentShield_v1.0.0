@@ -1,0 +1,24 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_allow (test_security.Security.test_allow) ... ok
+test_approval_exact_once (test_security.Security.test_approval_exact_once) ... ok
+test_audit_scope (test_security.Security.test_audit_scope) ... ok
+test_auth (test_security.Security.test_auth) ... ok
+test_dlp (test_security.Security.test_dlp) ... ok
+test_evidence (test_security.Security.test_evidence) ... ok
+test_expired (test_security.Security.test_expired) ... ok
+test_injection (test_security.Security.test_injection) ... ok
+test_opa_cannot_override (test_security.Security.test_opa_cannot_override) ... ok
+test_opa_fail_closed (test_security.Security.test_opa_fail_closed) ... ok
+test_payload_validation (test_security.Security.test_payload_validation) ... ok
+test_regression (test_security.Security.test_regression) ... ok
+test_rejected (test_security.Security.test_rejected) ... ok
+test_scope (test_security.Security.test_scope) ... ok
+test_tamper (test_security.Security.test_tamper) ... ok
+test_tenant_review (test_security.Security.test_tenant_review) ... ok
+test_unknown (test_security.Security.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.193s
+
+OK

@@ -1,0 +1,6 @@
+-r requirements.txt
+psycopg[binary]>=3.2,<4
+mcp>=1.12,<2
+opentelemetry-distro>=0.50b0,<1
+opentelemetry-instrumentation-fastapi>=0.50b0,<1
+opentelemetry-exporter-otlp>=1.30,<2
